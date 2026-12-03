@@ -9,7 +9,9 @@ puntos se pusieron y por qué se dejó fuera cada fila excluida.
 
 Decisiones sobre el CSV (ver comentarios en el código):
 - Se lee como cp1252, no latin-1: trae comillas y guiones de Windows (0x92-0x96).
-- Las coordenadas se limpian de caracteres sueltos ("?-14.8818" -> -14.8818).
+- Latitudes con "?" delante: en jun. 2026, 29 filas de Puno (caso Cuenca de
+  Llallimayo) traen "?-14.8818". Se quita solo el "?" inicial; cualquier otro
+  carácter raro no se limpia y la fila se informa como no legible.
 - Latitudes positivas: todo el Perú está al sur del ecuador, así que una
   latitud positiva es un signo perdido (en jun. 2026: 13 filas de Loreto con
   +3.48972). Se le cambia el signo y el popup lo indica. Si aun así el punto
@@ -20,7 +22,6 @@ Decisiones sobre el CSV (ver comentarios en el código):
 """
 
 import html
-import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -39,11 +40,8 @@ TIPOS = {"PIP": "PIP (proyecto de inversión pública)", "ACTIVIDAD": "Actividad
 
 
 def a_numero(serie: pd.Series) -> pd.Series:
-    """Deja solo dígitos, signo y punto decimal; lo que no quede numérico es NaN."""
-    limpio = serie.astype(str).str.replace(",", ".", regex=False).map(
-        lambda s: re.sub(r"[^0-9.\-]", "", s)
-    )
-    return pd.to_numeric(limpio, errors="coerce")
+    """Convierte a número sin limpiar nada: lo que no se lea queda NaN y se informa."""
+    return pd.to_numeric(serie.str.strip(), errors="coerce")
 
 
 def normalizar(texto: str) -> str:
@@ -64,6 +62,11 @@ def popup_html(fila: pd.Series) -> str:
             f"<span style='color:#b45309'>⚠ La coordenada cae en {e(fila['dep_gadm'])}, "
             f"no en {e(fila['REGIÓN'])}.</span>"
         )
+    if fila["lat_sin_interrogacion"]:
+        partes.append(
+            f"<span style='color:#6b7280;font-size:11px'>Latitud limpiada: el CSV dice "
+            f"{e(fila['LATITUD'])}.</span>"
+        )
     if fila["lat_corregida"]:
         partes.append(
             f"<span style='color:#6b7280;font-size:11px'>Latitud corregida: el CSV dice "
@@ -77,8 +80,9 @@ def main() -> int:
     df = pd.read_csv(CSV, sep=";", encoding="cp1252", dtype=str)
     n_filas = len(df)
 
+    df["lat_sin_interrogacion"] = df["LATITUD"].str.strip().str.startswith("?")
     df["lon"] = a_numero(df["LONGITUD"])
-    df["lat"] = a_numero(df["LATITUD"])
+    df["lat"] = a_numero(df["LATITUD"].str.strip().str.removeprefix("?"))
     sin_coord = df[df["lon"].isna() | df["lat"].isna()]
     df = df.drop(sin_coord.index)
 
@@ -134,6 +138,8 @@ def main() -> int:
     print(f"Filas en el CSV:              {n_filas}")
     print(f"Puntos en el mapa:            {len(pts)}")
     print(f"  en otro departamento:       {int(pts['discrepancia'].sum())}")
+    inter = pts[pts["lat_sin_interrogacion"]]
+    print(f"  con '?' quitado de la lat.: {len(inter)}  en {sorted(inter['dep_gadm'].unique())}  IDs {inter['ID'].tolist()}")
     corr = pts[pts["lat_corregida"]]
     print(f"  con latitud corregida:      {len(corr)}  en {sorted(corr['dep_gadm'].unique())}  IDs {corr['ID'].tolist()}")
     print(f"  ubicaciones distintas:     {pts[['lon', 'lat']].drop_duplicates().shape[0]}")
