@@ -1,0 +1,110 @@
+﻿gid_3,provincia,distrito,area_km2,pob_2000,pob_2020,cambio_pct,densidad_2000,densidad_2020
+PER.8.1.1_1,Acomayo,Acomayo,142.8,5351,5375,0.4,37.5,37.6
+PER.8.1.2_1,Acomayo,Acopia,70.5,2705,2228,-17.6,38.4,31.6
+PER.8.1.3_1,Acomayo,Acos,136.2,2829,2100,-25.8,20.8,15.4
+PER.8.1.4_1,Acomayo,Mosoc Llacta,43.4,1788,2560,43.2,41.2,59.0
+PER.8.1.5_1,Acomayo,Pomacanchi,268.1,7972,9088,14.0,29.7,33.9
+PER.8.1.6_1,Acomayo,Rondocan,185.3,3662,2051,-44.0,19.8,11.1
+PER.8.1.7_1,Acomayo,Sangarara,86.2,3746,3473,-7.3,43.5,40.3
+PER.8.2.1_1,Anta,Ancahuasi,123.8,6885,6640,-3.6,55.6,53.6
+PER.8.2.2_1,Anta,Anta,187.4,16543,16111,-2.6,88.3,86.0
+PER.8.2.3_1,Anta,Cachimayo,43.1,2171,3905,79.8,50.4,90.6
+PER.8.2.4_1,Anta,Chinchaypujio,394.4,5318,3787,-28.8,13.5,9.6
+PER.8.2.5_1,Anta,Huarocondo,219.5,5911,5438,-8.0,26.9,24.8
+PER.8.2.6_1,Anta,Limatambo,513.7,8740,9598,9.8,17.0,18.7
+PER.8.2.7_1,Anta,Mollepata,356.0,3335,2371,-28.9,9.4,6.7
+PER.8.2.8_1,Anta,Pucyura,34.2,2945,4333,47.1,86.0,126.5
+PER.8.2.9_1,Anta,Zurite,60.4,3870,3439,-11.1,64.1,57.0
+PER.8.3.1_1,Calca,Calca,336.4,16875,25195,49.3,50.2,74.9
+PER.8.3.2_1,Calca,Coya,70.8,3997,4345,8.7,56.4,61.4
+PER.8.3.3_1,Calca,Lamay,95.8,4663,5247,12.5,48.7,54.8
+PER.8.3.4_1,Calca,Lares,743.2,7325,6928,-5.4,9.9,9.3
+PER.8.3.5_1,Calca,Pisac,146.9,8749,9722,11.1,59.6,66.2
+PER.8.3.6_1,Calca,San Salvador,128.0,5022,5607,11.6,39.2,43.8
+PER.8.3.7_1,Calca,Taray,54.2,4317,5227,21.1,79.6,96.3
+PER.8.3.8_1,Calca,Yanatile,1983.8,9463,14380,52.0,4.8,7.2
+PER.8.4.1_1,Canas,Checca,505.9,5952,6154,3.4,11.8,12.2
+PER.8.4.2_1,Canas,Kunturkanki,392.7,5526,5563,0.7,14.1,14.2
+PER.8.4.3_1,Canas,Laguna Languilayo,55.1,111,150,34.7,2.0,2.7
+PER.8.4.4_1,Canas,Langui,170.4,2856,2181,-23.7,16.8,12.8
+PER.8.4.5_1,Canas,Layo,426.3,6218,5845,-6.0,14.6,13.7
+PER.8.4.6_1,Canas,Pampamarca,31.1,2132,1842,-13.6,68.5,59.2
+PER.8.4.7_1,Canas,Quehue,148.5,3062,3606,17.8,20.6,24.3
+PER.8.4.8_1,Canas,Tupac Amaru,117.5,3159,2598,-17.8,26.9,22.1
+PER.8.4.9_1,Canas,Yanaoca,287.6,9723,9427,-3.0,33.8,32.8
+PER.8.5.1_1,Canchis,Checacupe,938.1,5193,4943,-4.8,5.5,5.3
+PER.8.5.2_1,Canchis,Combapata,173.3,4908,5027,2.4,28.3,29.0
+PER.8.5.3_1,Canchis,Marangani,438.8,11338,10642,-6.1,25.8,24.3
+PER.8.5.4_1,Canchis,Pitumarca,1091.7,6921,7296,5.4,6.3,6.7
+PER.8.5.5_1,Canchis,San Pablo,524.3,5612,4433,-21.0,10.7,8.5
+PER.8.5.6_1,Canchis,San Pedro,56.6,3131,2305,-26.4,55.3,40.7
+PER.8.5.7_1,Canchis,Sicuani,646.3,53002,59209,11.7,82.0,91.6
+PER.8.5.8_1,Canchis,Tinta,81.7,5739,5528,-3.7,70.2,67.7
+PER.8.6.1_1,Chumbivilcas,Capacmarca,268.1,4744,4325,-8.8,17.7,16.1
+PER.8.6.2_1,Chumbivilcas,Chamaca,670.8,7011,9122,30.1,10.5,13.6
+PER.8.6.3_1,Chumbivilcas,Colquemarca,450.6,9051,7986,-11.8,20.1,17.7
+PER.8.6.4_1,Chumbivilcas,Livitaca,749.1,10443,13933,33.4,13.9,18.6
+PER.8.6.5_1,Chumbivilcas,Llusco,312.2,5964,7042,18.1,19.1,22.6
+PER.8.6.6_1,Chumbivilcas,Quiñota,224.6,4007,5024,25.4,17.8,22.4
+PER.8.6.7_1,Chumbivilcas,Santo Tomas,1899.6,23419,26127,11.6,12.3,13.8
+PER.8.6.8_1,Chumbivilcas,Velille,760.6,7810,8513,9.0,10.3,11.2
+PER.8.7.1_1,Cusco,Ccorca,161.9,3040,2447,-19.5,18.8,15.1
+PER.8.7.2_1,Cusco,Cusco,99.8,106530,129827,21.9,1067.4,1300.8
+PER.8.7.3_1,Cusco,Poroy,12.9,2720,10002,267.7,211.3,776.9
+PER.8.7.4_1,Cusco,San Jeronimo,89.1,20205,57247,183.3,226.7,642.2
+PER.8.7.5_1,Cusco,San Sebastian,76.5,64156,180349,181.1,838.8,2357.9
+PER.8.7.6_1,Cusco,Santiago,59.7,77279,95962,24.2,1295.0,1608.1
+PER.8.7.7_1,Cusco,Saylla,24.1,1749,8197,368.7,72.5,339.8
+PER.8.7.8_1,Cusco,Wanchaq,5.7,39351,54705,39.0,6957.9,9672.8
+PER.8.8.1_1,Espinar,Alto Pichigua,358.6,2528,2567,1.5,7.1,7.2
+PER.8.8.2_1,Espinar,Condoroma,515.5,1086,1434,32.1,2.1,2.8
+PER.8.8.3_1,Espinar,Coporaque,1544.1,14602,18131,24.2,9.5,11.7
+PER.8.8.4_1,Espinar,Espinar,736.3,27508,34008,23.6,37.4,46.2
+PER.8.8.5_1,Espinar,Ocoruro,358.8,1767,1456,-17.6,4.9,4.1
+PER.8.8.6_1,Espinar,Pallpata,818.5,5322,5389,1.3,6.5,6.6
+PER.8.8.7_1,Espinar,Pichigua,274.2,3725,3746,0.6,13.6,13.7
+PER.8.8.8_1,Espinar,Suyckutambo,629.0,2925,2589,-11.5,4.6,4.1
+PER.8.9.1_1,La Convención,Echarate,22171.6,41798,44974,7.6,1.9,2.0
+PER.8.9.2_1,La Convención,Huayopata,542.4,7101,3890,-45.2,13.1,7.2
+PER.8.9.3_1,La Convención,Maranura,177.6,7719,5971,-22.7,43.5,33.6
+PER.8.9.4_1,La Convención,Ocobamba,849.9,6058,6762,11.6,7.1,8.0
+PER.8.9.5_1,La Convención,Pichari,551.9,14276,19658,37.7,25.9,35.6
+PER.8.9.6_1,La Convención,Quellouno,1730.9,13018,19553,50.2,7.5,11.3
+PER.8.9.7_1,La Convención,Quimbiri,987.5,14822,19539,31.8,15.0,19.8
+PER.8.9.8_1,La Convención,Santa Ana,374.4,33327,34133,2.4,89.0,91.2
+PER.8.9.9_1,La Convención,Santa Teresa,1335.7,7985,6263,-21.6,6.0,4.7
+PER.8.9.10_1,La Convención,Vilcabamba,2957.8,15713,22899,45.7,5.3,7.7
+PER.8.10.1_1,Paruro,Accha,239.2,4046,3537,-12.6,16.9,14.8
+PER.8.10.2_1,Paruro,Ccapi,325.7,4151,3325,-19.9,12.7,10.2
+PER.8.10.3_1,Paruro,Colcha,140.4,1549,927,-40.2,11.0,6.6
+PER.8.10.4_1,Paruro,Huanoquite,361.6,5636,5340,-5.2,15.6,14.8
+PER.8.10.5_1,Paruro,Omacha,427.3,5988,7419,23.9,14.0,17.4
+PER.8.10.6_1,Paruro,Paccaritambo,118.9,2939,1696,-42.3,24.7,14.3
+PER.8.10.7_1,Paruro,Paruro,151.6,3853,3017,-21.7,25.4,19.9
+PER.8.10.8_1,Paruro,Pillpinto,78.0,1506,1116,-25.9,19.3,14.3
+PER.8.10.9_1,Paruro,Yaurisque,123.5,2815,2328,-17.3,22.8,18.8
+PER.8.11.1_1,Paucartambo,Caicay,107.1,2344,2432,3.8,21.9,22.7
+PER.8.11.2_1,Paucartambo,Challabamba,725.3,9220,11264,22.2,12.7,15.5
+PER.8.11.3_1,Paucartambo,Colquepata,462.1,9177,10709,16.7,19.9,23.2
+PER.8.11.4_1,Paucartambo,Huancarani,143.1,6528,7664,17.4,45.6,53.6
+PER.8.11.5_1,Paucartambo,Kosñipata,3484.5,4409,5967,35.4,1.3,1.7
+PER.8.11.6_1,Paucartambo,Paucartambo,791.8,11525,13206,14.6,14.6,16.7
+PER.8.12.1_1,Quispicanchi,Andahuaylillas,84.7,4707,5697,21.0,55.6,67.3
+PER.8.12.2_1,Quispicanchi,Camanti,3554.1,1246,6162,394.4,0.4,1.7
+PER.8.12.3_1,Quispicanchi,Ccarhuayo,296.8,2790,3198,14.6,9.4,10.8
+PER.8.12.4_1,Quispicanchi,Ccatca,296.6,11780,20010,69.9,39.7,67.5
+PER.8.12.5_1,Quispicanchi,Cusipata,243.6,4873,4615,-5.3,20.0,18.9
+PER.8.12.6_1,Quispicanchi,Huaro,107.3,4583,4381,-4.4,42.7,40.8
+PER.8.12.7_1,Quispicanchi,Lucre,119.3,3896,3975,2.0,32.7,33.3
+PER.8.12.8_1,Quispicanchi,Marcapata,1579.9,4676,4309,-7.9,3.0,2.7
+PER.8.12.9_1,Quispicanchi,Ocongate,948.7,12263,16320,33.1,12.9,17.2
+PER.8.12.10_1,Quispicanchi,Oropesa,78.0,5874,7845,33.5,75.4,100.6
+PER.8.12.11_1,Quispicanchi,Quiquijana,363.6,9999,10698,7.0,27.5,29.4
+PER.8.12.12_1,Quispicanchi,Urcos,140.9,11042,8323,-24.6,78.4,59.1
+PER.8.13.1_1,Urubamba,Chinchero,101.8,9123,9600,5.2,89.6,94.3
+PER.8.13.2_1,Urubamba,Huayllabamba,73.9,5336,6140,15.1,72.2,83.1
+PER.8.13.3_1,Urubamba,Machupicchu,373.3,3493,11237,221.7,9.4,30.1
+PER.8.13.4_1,Urubamba,Maras,141.8,7891,7955,0.8,55.6,56.1
+PER.8.13.5_1,Urubamba,Ollantaytambo,582.4,8935,11858,32.7,15.3,20.4
+PER.8.13.6_1,Urubamba,Urubamba,161.9,14662,20130,37.3,90.6,124.3
+PER.8.13.7_1,Urubamba,Yucay,23.8,2567,2576,0.4,107.7,108.1
