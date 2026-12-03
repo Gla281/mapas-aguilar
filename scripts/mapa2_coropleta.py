@@ -55,7 +55,11 @@ def clave(texto: str) -> str:
     return sin_tildes.upper().replace(" ", "")
 
 
-def main() -> int:
+def departamentos_con_conteo():
+    """Devuelve (departamentos de GADM con su n.º de compromisos, filas del CSV).
+
+    Lanza ValueError si alguna región del CSV no encuentra departamento en GADM.
+    """
     df = pd.read_csv(CSV, sep=";", encoding="cp1252", dtype=str)
     conteo = df["REGIÓN"].str.strip().map(clave).value_counts().rename("compromisos")
 
@@ -68,12 +72,22 @@ def main() -> int:
     deps = deps.merge(conteo, left_on="clave", right_index=True, how="left")
     sin_pareja = set(conteo.index) - set(deps["clave"])
     if sin_pareja:
-        print("ERROR: regiones del CSV sin departamento en GADM:", sin_pareja)
-        return 1
+        raise ValueError(f"regiones del CSV sin departamento en GADM: {sin_pareja}")
 
+    con = deps["compromisos"].notna()
+    clases = mapclassify.UserDefined(deps.loc[con, "compromisos"],
+                                     bins=CORTES + [deps.loc[con, "compromisos"].max()])
+    deps.loc[con, "clase"] = clases.yb
+    return deps, len(df)
+
+
+def main() -> int:
+    try:
+        deps, n_filas = departamentos_con_conteo()
+    except ValueError as e:
+        print("ERROR:", e)
+        return 1
     con_datos = deps[deps["compromisos"].notna()].copy()
-    clases = mapclassify.UserDefined(con_datos["compromisos"], bins=CORTES + [con_datos["compromisos"].max()])
-    con_datos["clase"] = clases.yb
 
     # Proyección UTM 18S para que el Perú no salga estirado.
     deps_p = deps.to_crs(32718)
@@ -122,7 +136,7 @@ def main() -> int:
     # Resumen
     tabla = con_datos.sort_values("compromisos", ascending=False)[["nombre", "compromisos"]]
     print(tabla.to_string(index=False))
-    print(f"Total: {int(tabla['compromisos'].sum())} de {len(df)} filas del CSV")
+    print(f"Total: {int(tabla['compromisos'].sum())} de {n_filas} filas del CSV")
     print("Sin compromisos (gris):", ", ".join(sorted(deps.loc[deps["compromisos"].isna(), "nombre"])))
     print(f"Guardado en {SALIDA.relative_to(RAIZ)}")
     return 0

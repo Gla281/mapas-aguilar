@@ -88,7 +88,7 @@ def total_raster(ruta: Path) -> float:
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
-    dep =gpd.read_file(DEPARTAMENTOS).query("NAME_1 == @DEPARTAMENTO")
+    dep = gpd.read_file(DEPARTAMENTOS).query("NAME_1 == @DEPARTAMENTO")
     dist = gpd.read_file(DISTRITOS).query("NAME_1 == @DEPARTAMENTO").reset_index(drop=True)
     if dep.empty or dist.empty:
         print(f"ERROR: {DEPARTAMENTO} no está en GADM")

@@ -76,7 +76,8 @@ def popup_html(fila: pd.Series) -> str:
     return "<div style='font-size:13px;line-height:1.4'>" + "<br>".join(partes) + "</div>"
 
 
-def main() -> int:
+def cargar_puntos():
+    """Lee y limpia el CSV; devuelve (puntos, n_filas, sin_coordenada, fuera_del_peru)."""
     df = pd.read_csv(CSV, sep=";", encoding="cp1252", dtype=str)
     n_filas = len(df)
 
@@ -98,8 +99,10 @@ def main() -> int:
     fuera = pts[pts["dep_gadm"].isna()]
     pts = pts.drop(fuera.index)
     pts["discrepancia"] = pts["REGIÓN"].map(normalizar) != pts["dep_gadm"].map(normalizar)
+    return pts, n_filas, sin_coord, fuera
 
-    # Mapa
+
+def construir_mapa(pts, n_filas: int, n_excluidas: int) -> folium.Map:
     m = folium.Map(location=[-9.2, -75.0], zoom_start=6, tiles="OpenStreetMap")
     # Muchos compromisos comparten coordenada: el cluster los agrupa y, al
     # hacer clic en un grupo al zoom máximo, los abre en abanico.
@@ -126,12 +129,17 @@ def main() -> int:
         "<span style='color:#d97706'>●</span> coordenada en otro departamento<br>"
         + (f"<span style='color:#6b7280'>{int(pts['lat_corregida'].sum())} con el signo de la latitud corregido</span><br>"
            if pts["lat_corregida"].any() else "")
-        + (f"<span style='color:#6b7280'>{len(sin_coord) + len(fuera)} filas sin coordenada válida en el Perú no se muestran</span>"
-           if len(sin_coord) + len(fuera) else "")
+        + (f"<span style='color:#6b7280'>{n_excluidas} filas sin coordenada válida en el Perú no se muestran</span>"
+           if n_excluidas else "")
         + "</div>"
     )
     m.get_root().html.add_child(folium.Element(leyenda))
+    return m
 
+
+def main() -> int:
+    pts, n_filas, sin_coord, fuera = cargar_puntos()
+    m = construir_mapa(pts, n_filas, len(sin_coord) + len(fuera))
     SALIDA.parent.mkdir(exist_ok=True)
     m.save(SALIDA)
 
